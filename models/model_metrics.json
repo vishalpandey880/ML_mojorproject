@@ -1,0 +1,321 @@
+{
+  "best_model": "Polynomial Ridge (deg=2)",
+  "preprocessing": {
+    "initial_rows": 15150,
+    "duplicates_removed": 150,
+    "outliers_removed": 45,
+    "missing_values_before": 849,
+    "missing_values_after": 0,
+    "final_rows": 14955
+  },
+  "dataset_split": {
+    "train_rows": 11964,
+    "test_rows": 2991
+  },
+  "models": {
+    "Linear Regression": {
+      "overall": {
+        "mae": 938.41,
+        "rmse": 1398.13,
+        "r2": 0.8059,
+        "mape_pct": 14.78
+      },
+      "by_route_popularity": {
+        "Busy": {
+          "mae": 894.73,
+          "rmse": 1357.75,
+          "r2": 0.808,
+          "mape_pct": 14.0,
+          "count": 2017
+        },
+        "Moderate": {
+          "mae": 993.07,
+          "rmse": 1484.12,
+          "r2": 0.8078,
+          "mape_pct": 15.46,
+          "count": 770
+        },
+        "Less-Popular": {
+          "mae": 1163.97,
+          "rmse": 1455.83,
+          "r2": 0.7758,
+          "mape_pct": 19.95,
+          "count": 204
+        }
+      },
+      "by_festival": {
+        "Normal": {
+          "mae": 737.35,
+          "rmse": 967.34,
+          "r2": 0.8114,
+          "mape_pct": 13.85,
+          "count": 2326
+        },
+        "Festival": {
+          "mae": 1641.68,
+          "rmse": 2349.25,
+          "r2": 0.6785,
+          "mape_pct": 18.03,
+          "count": 665
+        }
+      }
+    },
+    "Polynomial Ridge (deg=2)": {
+      "overall": {
+        "mae": 769.24,
+        "rmse": 1135.43,
+        "r2": 0.872,
+        "mape_pct": 11.48
+      },
+      "by_route_popularity": {
+        "Busy": {
+          "mae": 710.7,
+          "rmse": 1076.27,
+          "r2": 0.8794,
+          "mape_pct": 10.44,
+          "count": 2017
+        },
+        "Moderate": {
+          "mae": 864.0,
+          "rmse": 1232.67,
+          "r2": 0.8674,
+          "mape_pct": 12.88,
+          "count": 770
+        },
+        "Less-Popular": {
+          "mae": 990.36,
+          "rmse": 1309.05,
+          "r2": 0.8187,
+          "mape_pct": 16.48,
+          "count": 204
+        }
+      },
+      "by_festival": {
+        "Normal": {
+          "mae": 574.31,
+          "rmse": 776.76,
+          "r2": 0.8784,
+          "mape_pct": 10.26,
+          "count": 2326
+        },
+        "Festival": {
+          "mae": 1451.05,
+          "rmse": 1920.45,
+          "r2": 0.7851,
+          "mape_pct": 15.76,
+          "count": 665
+        }
+      }
+    },
+    "Random Forest": {
+      "overall": {
+        "mae": 875.15,
+        "rmse": 1324.36,
+        "r2": 0.8259,
+        "mape_pct": 12.93
+      },
+      "by_route_popularity": {
+        "Busy": {
+          "mae": 820.31,
+          "rmse": 1259.05,
+          "r2": 0.8349,
+          "mape_pct": 12.01,
+          "count": 2017
+        },
+        "Moderate": {
+          "mae": 956.42,
+          "rmse": 1443.63,
+          "r2": 0.8181,
+          "mape_pct": 14.08,
+          "count": 770
+        },
+        "Less-Popular": {
+          "mae": 1110.49,
+          "rmse": 1475.12,
+          "r2": 0.7698,
+          "mape_pct": 17.66,
+          "count": 204
+        }
+      },
+      "by_festival": {
+        "Normal": {
+          "mae": 666.0,
+          "rmse": 918.97,
+          "r2": 0.8298,
+          "mape_pct": 11.63,
+          "count": 2326
+        },
+        "Festival": {
+          "mae": 1606.69,
+          "rmse": 2221.45,
+          "r2": 0.7125,
+          "mape_pct": 17.47,
+          "count": 665
+        }
+      }
+    },
+    "Gradient Boosting": {
+      "overall": {
+        "mae": 779.1,
+        "rmse": 1191.36,
+        "r2": 0.8591,
+        "mape_pct": 11.48
+      },
+      "by_route_popularity": {
+        "Busy": {
+          "mae": 724.97,
+          "rmse": 1143.24,
+          "r2": 0.8639,
+          "mape_pct": 10.48,
+          "count": 2017
+        },
+        "Moderate": {
+          "mae": 865.52,
+          "rmse": 1278.01,
+          "r2": 0.8574,
+          "mape_pct": 12.86,
+          "count": 770
+        },
+        "Less-Popular": {
+          "mae": 988.08,
+          "rmse": 1312.47,
+          "r2": 0.8178,
+          "mape_pct": 16.18,
+          "count": 204
+        }
+      },
+      "by_festival": {
+        "Normal": {
+          "mae": 580.07,
+          "rmse": 787.14,
+          "r2": 0.8751,
+          "mape_pct": 10.22,
+          "count": 2326
+        },
+        "Festival": {
+          "mae": 1475.26,
+          "rmse": 2053.46,
+          "r2": 0.7543,
+          "mape_pct": 15.9,
+          "count": 665
+        }
+      }
+    },
+    "HistGradientBoosting": {
+      "overall": {
+        "mae": 782.46,
+        "rmse": 1178.84,
+        "r2": 0.862,
+        "mape_pct": 11.53
+      },
+      "by_route_popularity": {
+        "Busy": {
+          "mae": 719.86,
+          "rmse": 1111.51,
+          "r2": 0.8713,
+          "mape_pct": 10.43,
+          "count": 2017
+        },
+        "Moderate": {
+          "mae": 881.2,
+          "rmse": 1296.2,
+          "r2": 0.8534,
+          "mape_pct": 12.98,
+          "count": 770
+        },
+        "Less-Popular": {
+          "mae": 1028.68,
+          "rmse": 1348.28,
+          "r2": 0.8077,
+          "mape_pct": 16.9,
+          "count": 204
+        }
+      },
+      "by_festival": {
+        "Normal": {
+          "mae": 585.08,
+          "rmse": 789.71,
+          "r2": 0.8743,
+          "mape_pct": 10.27,
+          "count": 2326
+        },
+        "Festival": {
+          "mae": 1472.83,
+          "rmse": 2017.17,
+          "r2": 0.7629,
+          "mape_pct": 15.9,
+          "count": 665
+        }
+      }
+    }
+  },
+  "uncertainty_interval_coverage_pct": 75.99,
+  "recommendation_evaluation": {
+    "scenarios_evaluated": 200,
+    "decision_accuracy_pct": 69.0,
+    "avg_regret_inr": 124.83,
+    "avg_savings_vs_immediate_buy_inr": 31.62
+  },
+  "top_features": [
+    {
+      "feature": "days_left",
+      "importance": 0.1379
+    },
+    {
+      "feature": "distance_km",
+      "importance": 0.1361
+    },
+    {
+      "feature": "festival_period_None",
+      "importance": 0.1313
+    },
+    {
+      "feature": "exp_urgency",
+      "importance": 0.1305
+    },
+    {
+      "feature": "demand_index",
+      "importance": 0.0951
+    },
+    {
+      "feature": "cabin_class_Premium_Economy",
+      "importance": 0.0689
+    },
+    {
+      "feature": "is_festival",
+      "importance": 0.0669
+    },
+    {
+      "feature": "cabin_class_Economy",
+      "importance": 0.0488
+    },
+    {
+      "feature": "airline_Vistara",
+      "importance": 0.0313
+    },
+    {
+      "feature": "season_Monsoon",
+      "importance": 0.0222
+    },
+    {
+      "feature": "festival_period_Diwali",
+      "importance": 0.0174
+    },
+    {
+      "feature": "airline_Air India",
+      "importance": 0.0128
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0105
+    },
+    {
+      "feature": "stops_1-stop",
+      "importance": 0.0105
+    },
+    {
+      "feature": "departure_slot_Late_Night",
+      "importance": 0.0089
+    }
+  ]
+}
