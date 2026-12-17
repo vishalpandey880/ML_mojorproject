@@ -27,78 +27,43 @@ st.set_page_config(
 )
 
 qp = st.query_params
-default_theme = 1 if qp.get("theme", "dark").lower() == "light" else 0
-theme_choice = st.sidebar.radio(
-    "🎨 Display Mode",
-    ["🌙 Black (Dark)", "☀️ White (Light)"],
-    index=default_theme,
-    horizontal=True,
-)
-is_light = theme_choice.startswith("☀️")
-plotly_template = "plotly_white" if is_light else "plotly_dark"
+plotly_template = "plotly_white"
 
-if is_light:
-    theme_css = """
-    <style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-        background-color: #FFFFFF !important;
-        color: #0F172A !important;
-    }
-    [data-testid="stSidebar"] {
-        background-color: #F1F5F9 !important;
-        color: #0F172A !important;
-    }
-    .stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label,
-    [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
-        color: #0F172A !important;
-    }
-    .buy-banner {
-        background: linear-gradient(90deg, #FEF2F2 0%, #FFFBEB 100%);
-        border-left: 6px solid #DC2626;
-        padding: 14px 18px;
-        border-radius: 8px;
-        margin-bottom: 12px;
-        color: #0F172A;
-    }
-    .wait-banner {
-        background: linear-gradient(90deg, #ECFDF5 0%, #F0F9FF 100%);
-        border-left: 6px solid #059669;
-        padding: 14px 18px;
-        border-radius: 8px;
-        margin-bottom: 12px;
-        color: #0F172A;
-    }
-    </style>
-    """
-else:
-    theme_css = """
-    <style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-        background-color: #0B0F19 !important;
-        color: #F8FAFC !important;
-    }
-    [data-testid="stSidebar"] {
-        background-color: #111827 !important;
-        color: #F8FAFC !important;
-    }
-    .buy-banner {
-        background: linear-gradient(90deg, #2A1215 0%, #271E11 100%);
-        border-left: 6px solid #EF4444;
-        padding: 14px 18px;
-        border-radius: 8px;
-        margin-bottom: 12px;
-        color: #F8FAFC;
-    }
-    .wait-banner {
-        background: linear-gradient(90deg, #0D281E 0%, #0F2235 100%);
-        border-left: 6px solid #10B981;
-        padding: 14px 18px;
-        border-radius: 8px;
-        margin-bottom: 12px;
-        color: #F8FAFC;
-    }
-    </style>
-    """
+theme_css = """
+<style>
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+}
+[data-testid="stSidebar"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border-right: 1px solid #E2E8F0 !important;
+}
+.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label,
+[data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
+    color: #0F172A !important;
+}
+.buy-banner {
+    background: #FFFFFF;
+    border: 1px solid #FECACA;
+    border-left: 6px solid #DC2626;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    color: #0F172A;
+}
+.wait-banner {
+    background: #FFFFFF;
+    border: 1px solid #A7F3D0;
+    border-left: 6px solid #059669;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    color: #0F172A;
+}
+</style>
+"""
 
 st.markdown(theme_css, unsafe_allow_html=True)
 
@@ -223,7 +188,7 @@ if active_tab == tab_labels[0]:
 
     banner_cls = "wait-banner" if rec.decision == "WAIT" else "buy-banner"
     icon = "⏳" if rec.decision == "WAIT" else "🔥"
-    note_color = "#334155" if is_light else "#CBD5E1"
+    note_color = "#334155"
     st.markdown(
         f"""
         <div class="{banner_cls}">
@@ -318,6 +283,16 @@ if active_tab == tab_labels[0]:
     with st.expander("View Day-by-Day Fare Trajectory Table"):
         st.dataframe(traj.reset_index(drop=True), use_container_width=True)
 
+    with st.expander("How Uncertainty Is Communicated to Users (Design Principles)"):
+        st.markdown(
+            """
+            - **80% Prediction Interval (P10–P90 Band):** Quantile regression models (`quantile_low_model`, `quantile_high_model`) show a realistic price range instead of a single overconfident number.
+            - **Relative Spread (%):** Summarizes interval width relative to today's predicted fare so users can see at a glance how volatile the route is.
+            - **Confidence Tier (`High` / `Moderate` / `Low`):** Automatically downgrades to `Low` during festival periods, on `Less-Popular` routes with sparser history, or when spread exceeds 32%.
+            - **Honest Non-Guarantee Disclosure:** Explicitly states that forecasts are probabilistic estimates and that airlines re-price seats dynamically based on live inventory.
+            """
+        )
+
 # ==============================================================================
 # TAB 2: Model Evaluation & Busy vs Less-Popular Route Errors
 # ==============================================================================
@@ -348,6 +323,16 @@ elif active_tab == tab_labels[1]:
         "A straight line cannot capture the sharp exponential fare surge in the final 7-10 days "
         "or non-linear festival/demand interactions."
     )
+
+    with st.expander("Conceptual Model: Regression & Capturing Non-Linear Departure Surges"):
+        st.markdown(
+            """
+            - **Regression for Fare Estimation:** Predicts a continuous ticket price (`fare_inr`) from route, airline, timing, cabin, and demand features rather than a discrete category.
+            - **Capturing the Sharp Rise Near Departure:** Fares stay relatively flat 30–60 days out and then climb steeply inside the final 7–10 days. Conceptually, this non-linear curve is captured through:
+              1. **Domain-engineered urgency features** — `exp_urgency = exp(-days_left / 5)` and `is_last_week` (`days_left <= 7`) encode accelerating last-minute pressure.
+              2. **Tree-based ensemble splits** — Gradient Boosting partitions `days_left`, `demand_index`, `festival_period`, and `route_popularity` into piecewise regions, modeling sharp inflection points and feature interactions that a single global straight line misses.
+            """
+        )
 
     col_m1, col_m2 = st.columns(2)
     with col_m1:
@@ -460,3 +445,24 @@ elif active_tab == tab_labels[2]:
     p3.metric("Outliers Removed", f"{prep['outliers_removed']:,}")
     p4.metric("Missing Fixed", f"{prep['missing_values_before']:,} -> {prep['missing_values_after']}")
     p5.metric("Clean Rows", f"{prep['final_rows']:,}")
+
+    st.subheader("Feature Definitions & How Festival Spikes Are Treated")
+    feature_defs = pd.DataFrame(
+        [
+            {"Feature": "days_left", "Type": "Numeric (1–60)", "Definition": "Days remaining between booking check and departure date."},
+            {"Feature": "route_popularity", "Type": "Categorical", "Definition": "Traffic tier of the city pair: Busy, Moderate, or Less-Popular."},
+            {"Feature": "season", "Type": "Categorical", "Definition": "Travel season (e.g., Peak_Summer, Winter_Holiday, Monsoon, Regular)."},
+            {"Feature": "airline", "Type": "Categorical", "Definition": "Operating carrier (IndiGo, Air India, Vistara, SpiceJet, Akasa Air)."},
+            {"Feature": "festival_period", "Type": "Categorical", "Definition": "Holiday window (None, Diwali, Durga_Puja, Christmas_NewYear, Holi, Eid)."},
+            {"Feature": "demand_index", "Type": "Numeric (0.15–1.00)", "Definition": "Normalized route demand proxy; higher values reflect fuller cabins."},
+            {"Feature": "exp_urgency / is_last_week", "Type": "Engineered", "Definition": "exp(-days_left / 5) and <=7-day flag to model late-booking fare surges."},
+            {"Feature": "is_festival", "Type": "Engineered (0/1)", "Definition": "Binary indicator separating festival windows from normal travel periods."},
+        ]
+    )
+    st.dataframe(feature_defs, use_container_width=True, hide_index=True)
+    st.markdown(
+        "**How Festival Spikes Are Treated:** Festival periods are explicitly isolated using `festival_period` "
+        "and `is_festival` so the regression model learns festival-specific price shifts without distorting off-peak baselines. "
+        "In the advisory layer, any festival search within `21` days of departure triggers a conservative **BUY NOW** recommendation "
+        "and sets confidence to **Low** with a wider uncertainty disclosure."
+    )
